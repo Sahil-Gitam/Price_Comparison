@@ -1,9 +1,24 @@
 {
   "version": 2,
+  "name": "price-comparison",
   "buildCommand": "cd frontend && npm install && npm run build",
   "outputDirectory": "frontend/build",
   "installCommand": "npm install --prefix backend",
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api" }
-  ]
+    {
+      "source": "/api/(.*)",
+      "destination": "/api"
+    }
+  ],
+  "experimentalServices": {
+    "frontend": {
+      "entrypoint": "frontend",
+      "routePrefix": "/",
+      "framework": "create-react-app"
+    },
+    "backend": {
+      "entrypoint": "backend",
+      "routePrefix": "/_/backend"
+    }
+  }
 }
